@@ -1,7 +1,11 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
+import os
+from dotenv import load_dotenv
 
-DB_URL = "postgresql://postgres:pass123@localhost:5432/job_system"
+load_dotenv()
+
+DB_URL = os.getenv("DB_URL")
 
 engine = create_engine(DB_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -11,3 +15,6 @@ try:
     print("DB connected successfully")
 except Exception as e:
     print("Error:", e)
+
+Base = declarative_base()
+
